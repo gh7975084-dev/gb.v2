@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>gb.v2 - Total Black</title>
+<style>
+/* Reset e Fundo Total Black */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000; 
+    color: #eeeeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Caixa Principal */
+.box {
+    background: #000000;
+    padding: 30px;
+    border-radius: 8px;
+    width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 2px solid #ff0000; /* Borda vermelha fina */
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2); /* Brilho leve vermelho */
+}
+
+/* Título em Vermelho */
+h1 {
+    text-align: center;
+    color: #ff0000; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+h2, h3 {
+    color: #ff0000;
+    border-left: 4px solid #ff0000;
+    padding-left: 10px;
+}
+
+/* Inputs e Selects */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background: #0a0a0a;
+    color: white;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    border-color: #ff0000;
+    outline: none;
+}
+
+/* Botões */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.blue { background: #ff0000; color: white; } /* Botão principal agora é vermelho */
+.blue:hover { background: #b30000; }
+
+.green { background: #22c55e; color: white; }
+.green:hover { background: #16a34a; }
+
+.gray { background: #262626; color: #ccc; }
+.gray:hover { background: #404040; }
+
+/* Outputs de texto */
+.output {
+    background: #0a0a0a;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    border: 1px solid #222;
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.hidden { display: none; }
+.section { margin-top: 20px; }
+
+/* Questionário */
+.q-item { 
+    margin-bottom: 15px; 
+    border-bottom: 1px solid #1a1a1a; 
+    padding-bottom: 10px; 
+}
+.q-pergunta { color: #ff0000; font-weight: bold; display: block; }
+.q-resposta { color: #888; font-size: 0.9em; display: block; margin-top: 4px; }
+
+/* Scrollbar Customizada (Preta e Vermelha) */
+.box::-webkit-scrollbar { width: 8px; }
+.box::-webkit-scrollbar-track { background: #000; }
+.box::-webkit-scrollbar-thumb { background: #ff0000; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>gb.v2</h1>
+
+    <div id="faq" class="section">
+        <h2>Questionário de Regras</h2>
+        <div class="q-item">
+            <span class="q-pergunta">1 - O que é VDM? (Vehicle Deathmatch)</span>
+            <span class="q-resposta">→ Usar veículo como arma.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">2 - O que é RDM? (Random Deathmatch)</span>
+            <span class="q-resposta">→ Matar sem motivo.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">3 - O que é CL? (Combat Logging)</span>
+            <span class="q-resposta">→ Desconectar em ação.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">4 - O que é Dark RP? (Dark Roleplay)</span>
+            <span class="q-resposta">→ Ações sem sentido no RP.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">5 - O que é Power Gaming? (PG)</span>
+            <span class="q-resposta">→ Forçar ações irreais/impossíveis.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">6 - O que é Metagaming? (MG)</span>
+            <span class="q-resposta">→ Usar info externa no RP.</span>
+        </div>
+        <button class="blue" style="width: 100%;" onclick="irSistema()">Começar Recrutamento</button>
+    </div>
+
+    <div id="sistema" class="hidden">
+        <div id="etapa1">
+            <h3>Etapa 1: Cargos</h3>
+            <input id="passaporte" placeholder="Passaporte">
+            <input id="discord" placeholder="ID Avançado Discord">
+            <select id="equipe">
+                <option value="">Escolha a equipe</option>
+                <option value="1399496465369530379" data-nome="REC">Equipe Rec</option>
+                <option value="1411447108531392685" data-nome="AZA">Zaralho AZA</option>
+                <option value="1407160619534123049" data-nome="AZB">Zaralho AZB</option>
+                <option value="1399496016465498207" data-nome="AZO">Zaralho AZO</option>
+                <option value="1399496099420704800" data-nome="TKTs">Tickets</option>
+                <option value="1413295264713937071" data-nome="DC">Discord</option>
+                <option value="1399496172233560172" data-nome="𝑬𝒗𝑻">Evento</option>
+                <option value="1406866476841046119" data-nome="EnT">Entretenimento</option>
+                <option value="1399496385149010122" data-nome="Resenha">Resenha</option>
+                <option value="1409601176676339913" data-nome="FsT">Festival</option>
+                <option value="1410866980671717446" data-nome="CHA">Chamados Alpha</option>
+                <option value="1399496211798425694" data-nome="CHB">Chamados Beta</option>
+                <option value="1458102130488639611" data-nome="CHO">Chamados Omega</option>
+                <option value="1440007487284838501" data-nome="FxF">Fac x Fac</option>
+            </select>
+            <div style="display:flex; gap:10px;">
+                <button class="blue" onclick="gerar()">Gerar Cargos</button>
+                <button class="gray" onclick="voltarParaFaq()">Voltar ao Questionário</button>
+            </div>
+            <div id="area1" class="hidden section">
+                <div class="output" id="cmd1"></div>
+                <button class="green" onclick="copiar('cmd1')">Copiar Junior</button>
+                <div class="output" id="cmd2"></div>
+                <button class="green" onclick="copiar('cmd2')">Copiar Equipe</button>
+                <button class="blue" style="width:100%" onclick="irEtapa2()">Próxima Etapa</button>
+            </div>
+        </div>
+
+        <div id="etapa2" class="hidden">
+            <h3>Etapa 2: Formatação de Nome</h3>
+            <input id="nome" placeholder="Nome da pessoa">
+            <div style="display:flex; gap:10px;">
+                <button class="blue" onclick="gerarNome()">Gerar Nome</button>
+                <button class="gray" onclick="voltarParaEtapa1()">Voltar</button>
+            </div>
+            <div id="area2" class="hidden section">
+                <div class="output" id="nomeGerado"></div>
+                <button class="green" onclick="copiar('nomeGerado')">Copiar Nome</button>
+                <button class="blue" style="width:100%" onclick="decidirCaminho()">Próxima Etapa</button>
+            </div>
+        </div>
+
+        <div id="etapa3" class="hidden">
+            <h3>Etapa 3: Mensagem de Recrutamento</h3>
+            <button class="blue" onclick="gerarRec()">Gerar Mensagem REC</button>
+            <div id="area3" class="hidden section">
+                <div class="output" id="recMsg"></div>
+                <button class="green" onclick="copiar('recMsg')">Copiar Mensagem</button>
+                <div style="display:flex; gap:10px;">
+                    <button class="blue" style="flex:1" onclick="irEtapaFinal()">Próxima Etapa</button>
+                    <button class="gray" onclick="voltarParaEtapa2()">Voltar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="etapaFinal" class="hidden">
+            <h3>Etapa Final: Relatório</h3>
+            <button class="blue" onclick="gerarRelatorioFinal()">Gerar Relatório Final</button>
+            <div id="areaFinal" class="hidden section">
+                <div class="output" id="relatorioFinal"></div>
+                <button class="green" onclick="copiar('relatorioFinal')">Copiar Relatório</button>
+                <button class="gray" style="width:100%" onclick="voltarBotaoFinal()">Voltar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// NAVEGAÇÃO
+function irSistema(){
+    document.getElementById('faq').classList.add('hidden');
+    document.getElementById('sistema').classList.remove('hidden');
+}
+
+function voltarParaFaq(){
+    document.getElementById('sistema').classList.add('hidden');
+    document.getElementById('faq').classList.remove('hidden');
+}
+
+function irEtapa2(){
+    document.getElementById('etapa1').classList.add('hidden');
+    document.getElementById('etapa2').classList.remove('hidden');
+}
+
+function voltarParaEtapa1(){
+    document.getElementById('etapa2').classList.add('hidden');
+    document.getElementById('etapa1').classList.remove('hidden');
+}
+
+function decidirCaminho(){
+    let equipe = document.getElementById('equipe').value;
+    document.getElementById('etapa2').classList.add('hidden');
+    if(equipe === "1399496465369530379"){
+        document.getElementById('etapa3').classList.remove('hidden');
+    } else {
+        irEtapaFinal();
+    }
+}
+
+function voltarParaEtapa2(){
+    document.getElementById('etapa3').classList.add('hidden');
+    document.getElementById('etapa2').classList.remove('hidden');
+}
+
+function irEtapaFinal(){
+    document.getElementById('etapa3').classList.add('hidden');
+    document.getElementById('etapa2').classList.add('hidden');
+    document.getElementById('etapaFinal').classList.remove('hidden');
+}
+
+function voltarBotaoFinal(){
+    let equipe = document.getElementById('equipe').value;
+    document.getElementById('etapaFinal').classList.add('hidden');
+    if(equipe === "1399496465369530379"){
+        document.getElementById('etapa3').classList.remove('hidden');
+    } else {
+        document.getElementById('etapa2').classList.remove('hidden');
+    }
+}
+
+// LÓGICA
+function gerar(){
+    let discord = document.getElementById('discord').value;
+    let equipe = document.getElementById('equipe').value;
+    if(!discord || !equipe){alert('Preencha tudo');return}
+    document.getElementById('cmd1').innerText = `!addcargo 1399496590258995383 ${discord}`;
+    document.getElementById('cmd2').innerText = `!addcargo ${equipe} ${discord}`;
+    document.getElementById('area1').classList.remove('hidden');
+}
+
+function gerarNome(){
+    let nome = document.getElementById('nome').value;
+    let pass = document.getElementById('passaporte').value;
+    let equipe = document.getElementById('equipe').value;
+    if(!nome || !pass || !equipe){alert('Preencha tudo');return}
+    
+    let prefixos = {
+        "1399496465369530379": "Rec-T | 🦊", "1411447108531392685": "AZA-T |", "1407160619534123049": "AZB-T |",
+        "1399496016465498207": "AZO-T |", "1399496099420704800": "TKTs-T |", "1413295264713937071": "DC-T |",
+        "1399496172233560172": "𝑬𝒗𝑻-𝑻 |", "1406866476841046119": "EnT-T |", "1399496385149010122": "Res-T |",
+        "1409601176676339913": "FsT-T |", "1410866980671717446": "CHA-T |", "1399496211798425694": "CHB-T |",
+        "1458102130488639611": "CHO-T |", "1440007487284838501": "FxF-T |"
+    };
+    
+    document.getElementById('nomeGerado').innerText = `${prefixos[equipe]} ${nome.toUpperCase()} | ${pass}`;
+    document.getElementById('area2').classList.remove('hidden');
+}
+
+function gerarRec(){
+    let id = document.getElementById('discord').value;
+    let texto = `Nome: <@${id}>\nPasta: <@&1399496465369530379>\nCargo: <@&1399496590258995383>\n<@&1399495564286234624> <@&1399495585152634884> <@&1399495622494650460> <@&1413295014108205087>`;
+    document.getElementById('recMsg').innerText = texto;
+    document.getElementById('area3').classList.remove('hidden');
+}
+
+function gerarRelatorioFinal() {
+    let idAvancado = document.getElementById('discord').value;
+    let passaporte = document.getElementById('passaporte').value;
+    let select = document.getElementById('equipe');
+    let pastaNome = select.options[select.selectedIndex].getAttribute('data-nome');
+    let texto = `Nome: <@${idAvancado}>\nID: ${passaporte}\nID avançado: ${idAvancado}\nPasta: ${pastaNome}\nRec:`;
+    document.getElementById('relatorioFinal').innerText = texto;
+    document.getElementById('areaFinal').classList.remove('hidden');
+}
+
+function copiar(id){
+    let texto = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(texto);
+    alert('Copiado!');
+}
+</script>
+
+</body>
+</html>
